@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from themesdesign.in/morvin/layouts/tables-datatable.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 20 Oct 2024 05:03:44 GMT -->
+
+<head>
+    <?php $titre = ' Produits disponible en boutique ';
+    include_once('includes/meta.php') ?>
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <!-- DataTables -->
+    <link href="assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Responsive datatable examples -->
+    <link href="assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+
+<body>
+
+    <style>
+        .small-frame {
+            width: 50px;
+            /* Largeur du cadre */
+            height: 50px;
+            /* Hauteur du cadre */
+            overflow: hidden;
+            /* Cache les parties de l'image qui dépassent */
+        }
+
+        .small-frame img {
+            width: 100%;
+            /* Adapte la largeur de l'image à celle du cadre */
+            height: auto;
+            /* Conserve les proportions de l'image */
+        }
+    </style>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <?php include_once "includes/header.php";
+        $ok = isset($_SESSION['ok']) ?  $_SESSION['ok'] : '';
+        unset($_SESSION['ok']);
+        ?>
+        <!-- Left Sidebar End -->
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+
+                <!-- start page title -->
+                <div class="page-title-box">
+                    <div class="container-fluid">
+                        <div class="row align-items-center">
+                            <div class="col-sm-6">
+                                <div class="page-title">
+                                 <h4></h4>
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">Jo-Retail</a></li>
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">E-Ccommerce</a></li>
+                                        <li class="breadcrumb-item active">Liste des clients</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="float-end d-none d-sm-block">
+                                    <button class="btn btn-success" onclick="window.history.back()"> <- Retour</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end page title -->
+
+
+                <div class="container-fluid">
+
+                    <div class="page-content-wrapper">
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+
+                                    <h4 class="header-title">Liste des clients</h4>
+
+
+                                        <table id="datatable" class="table table-striped table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nom_client</th>
+                                                    <th>Type_client</th>
+                                                    <th>Téléphone</th>
+                                                    <th>Localisation</th>
+                                                    <th>Date d'ajout</th>
+                                                    <th>Mat Commande</th>
+
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <?php foreach ($client as $value):
+                                                    $result = select_table_where('commandes', 'mat_client', $value->mat_client);
+                                                    if(count($result)>0):
+                                                    $mat_com_1 = '';
+                                                    foreach ($result as $key => $resultat) :
+                                                        
+                                                        $mat_com_1 .= $resultat->Mat_Com;
+                                                        if ($key < count($result) - 1) :
+                                                            $mat_com_1 .= "<br/>";
+                                                        endif;
+                                                   
+                                                    endforeach;
+                                                    else :
+                                                        $mat_com_1 = 0;
+                                                    endif
+                                                ?>
+                                                    <tr>
+
+                                                        <td><?php echo $value->nom; ?></td>
+                                                        <td><?php echo select_table_where('type_client', 'mat_type', $value->mat_type_client)[0]->nom_type; ?></td>
+                                                        <td><?php echo $value->telephone; ?></td>
+                                                        <td> <?= $value->localisation; ?> </td>
+                                                        <td><?php echo $value->date_time; ?></td>
+                                                        <td ><?php echo $mat_com_1;  ?> </td>                                                                                        
+                                                    </tr>
+                                                <?php
+
+                                                endforeach; ?>
+
+                                            </tbody>
+
+                                        </table>
+                                    </div>
+                                </div>
+                            </div> <!-- end col -->
+                        </div> <!-- end row -->
+
+
+                        <tbody>
+
+
+                        </tbody>
+
+
+                    </div>
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <?php include_once('includes/footer.php') ?>
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <!-- Right Sidebar -->
+
+    <!-- /Right-bar -->
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/libs/jquery/jquery.min.js"></script>
+    <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/libs/metismenu/metisMenu.min.js"></script>
+    <script src="assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="assets/libs/node-waves/waves.min.js"></script>
+
+    <!-- Required datatable js -->
+    <script src="assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <script src="assets/libs/jszip/jszip.min.js"></script>
+    <script src="assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="assets/libs/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+    <!-- Responsive examples -->
+    <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="assets/js/pages/datatables.init.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+<!-- Mirrored from themesdesign.in/morvin/layouts/tables-datatable.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 20 Oct 2024 05:03:51 GMT -->
+
+</html>

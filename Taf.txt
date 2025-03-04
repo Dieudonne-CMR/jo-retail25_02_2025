@@ -1,0 +1,7 @@
+# 05/02/2025
+
+- aj_client.php
+- route
+- save_checkout.php
+- ajoute (mat_membre) dans la table client
+- checkout
