@@ -165,33 +165,53 @@ $html = '
     </tr>';
 
 endfor;
+ $html .= '</tbody>
+    </table> <br>';
 
-    $html .= '<tr>
-            <td> Montant total avec Remise de '.$remise.' % </td>
-            <td> </td>
-            <td> </td>
-            <td> </td>
-            <td> '. number_format( $mantant_devis , 0, ',', ' ').' Fcfa</td>
+    
+  
+
+    $html .= ' 
+    <tbody style="">
+        <table  border="0" cellpadding="4">
+            <tr style="background-color: #f0f0f0; text-align: center; border: none;">
+                <th colspan="5"> Mode de paiement: <b>'.$moyen_paiement.' </b> </th>
+
+            </tr>
+        
+         <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4"> Total Facture <b> </b> </th>
+            <th> '. number_format( $montant_total , 0, ',', ' ').' Fcfa</th>
         </tr>
-        <tr>
-            <td> Moyen de paiement</td>
-            <td> '.$moyen_paiement.'</td>
-            <td> Montant payer </td>
-            <td> </td>
-            <td> <b> '. number_format(intval($Montant_recu) , 0, ',', ' '). ' </b> Fcfa</td>
+        
+        <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4"> Remise : </th>
+            
+            <th> '.$remise.' % </th>
         </tr>
-        <tr>
-            <td> Reste à payer</td>
-            <td> </td>
-            <td> </td>
-            <td> </td>
-            <td> '. number_format(intval($reste_a_payer) , 0, ',', ' ') . ' Fcfa</td>
+        
+         <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4"> Net à payer <b> </b> </th>
+            <th> '. number_format( $mantant_devis , 0, ',', ' ').' Fcfa</th>
+        </tr>
+        <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4"> Monttant recu <b> </b> </th>
+            <th> '.number_format(intval($Montant_recu) , 0, ',', ' ').' Fcfa</th>
+        </tr>
+        <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4" > Net à payer : </th>
+          
+            <th> '. number_format(intval($reste_a_payer) , 0, ',', ' ') . '  Fcfa</th>
         </tr>
 
             ';
 
     $html .= '</tbody>
-    </table>';
+    </table> ';
+
+    $html .=' 
+        <p class="fw-bold"> Facture Etablir par: <strong> '. $nom_membre.' </strong></p>     
+';
 
 // Écrire le contenu HTML dans le PDF
 $pdf->writeHTML($html, true, false, true, false, '');

@@ -32,15 +32,12 @@
                     </a>
                 </li> */?>
 
-                
-
-                <?php /*
-                <li>
+                <?php /*<li>
                     <a href="products" class="waves-effect">
                         <i class="dripicons-calendar"></i>
                         <span>Produits en stock</span>
                     </a>
-                </li> */?>
+                </li>  */?>
 
                 <?php if(empty($mat_shop) AND $gest_boutik==0): // zone du commercial de boutique?>
                     <li>
@@ -59,62 +56,89 @@
                             <span>Dashboard</span>
                         </a>
                     </li>
-                    
-                     <li>
-                        <a href="accueil_sup_ad" class="waves-effect">
-                            <i class="dripicons-view-apps"></i><span class="badge rounded-pill bg-info float-end">3</span>
-                            <span>Produits</span>
-                        </a>
-                    </li>
+                    <!-- 28/02/3/2025 -->
                     <li>
-                        <a href="panier" class="waves-effect">
-                            <i class="dripicons-cart"></i>
-                            <span> Voir le panier</span>
+                        <a href="suivis-commande" class="waves-effect">
+                            <i class="dripicons-view-list-large"></i>
+                            <span>Suivis devis</span>
                         </a>
                     </li>
-    
+                    <!-- 27/03/2025 -->
+                    <?php if( $iscommercial=='on' || $id_role== '1'):?>
+                        <li>
+                            <a href="panier" class="waves-effect">
+                                <i class="dripicons-cart"></i>
+                                <span>Etablir un devis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="home" class="waves-effect">
+                                <i class="dripicons-view-apps"></i><span class="badge rounded-pill bg-info float-end">3</span>
+                                <span>Produits</span>
+                            </a>
+                        </li>
+                    <?php endif ?>
+
                     <!-- 23/02/25 -->
-                    <li class="menu-title">Caissier</li>
-    
-                    <?php /*<li>
-                        <a href="achat" class="waves-effect">
-                            <i class="dripicons-archive"></i>
-                            <span>Liste des devis</span>
-                        </a>
-                    </li> */?>
-    
-                    <!----------- 20/02/2025 -->
-                    <li>
-                        <a href="liste-devis" class="waves-effect">
-                            <i class="dripicons-clipboard"></i>
-                            <span>Devis effectués</span>
-                        </a>
-                    </li>
-    
-                    <li>
-                        <a href="liste-vente/tj" class="waves-effect">
-                        <i class="mdi mdi-speedometer-slow"></i>
-                            <!-- <i class="mdi-account-cash"></i> -->
-                            <span>Mes recettes</span>
-                        </a>
-                    </li>
+                    <?php if( $iscaisser=='on' || $id_role==1):?>
+                        <li class="menu-title">Caissier</li>
+        
+                        <?php /*<li>
+                            <a href="achat" class="waves-effect">
+                                <i class="dripicons-archive"></i>
+                                <span>Liste des devis</span>
+                            </a>
+                        </li> */?>
+        
+                        <!----------- 20/02/2025 -->
+                        <li>
+                            <a href="liste-devis" class="waves-effect">
+                                <i class="dripicons-clipboard"></i>
+                                <span>Devis effectués</span>
+                            </a>
+                        </li>
+        
+                        <li>
+                            <a href="liste-vente/tj" class="waves-effect">
+                            <i class="mdi mdi-speedometer-slow"></i>
+                                <!-- <i class="mdi-account-cash"></i> --> 
+                                <span>Mes recettes</span>
+                            </a>
+                        </li>
+                            <!---------- 09/03/2025------- -->
+                        <li>
+                            <a href="sortie_caisse" class="waves-effect">
+                            <i class="mdi mdi-speedometer-slow"></i>
+                                <!-- <i class="mdi-account-cash"></i> --> 
+                                <span>Sortie de caisse</span>
+                            </a>
+                        </li>
+                   
+                        <li>
+                            <?php //------ 21/08/2025 ?>
+                            <a href="gestion-finance" >
+                                <i class="dripicons-archive"></i>
+                                <span>Gestion de finance</span> 
+                            </a>
+                        </li>
+                    <?php endif ?>
+
                 <?php endif ?>
 
                 <!-- 23/02/25 -->
-                <li class="menu-title">Magasinier</li>
+                <?php if($ismagasinier=='on' || $id_role==1):?>
+                    <li class="menu-title">Magasinier</li>
 
-                <li>
-                    <a href="liste-bons-livraison" class="waves-effect">
-                        <i class="dripicons-export"></i>
-                        <span>Bon de livraison</span>
-                    </a>
-                </li>
+                    <li>
+                        <a href="liste-bons-livraison" class="waves-effect">
+                            <i class="dripicons-export"></i>
+                            <span>Bon de livraison</span>
+                        </a>
+                    </li>
+                <?php endif ?>
                 <!-- ------------ -->
 
-              
-
-
-                            <!-- zone de gestion des prospects par le gerant -->
+                <!-- zone de gestion des prospects par le gerant -->
                 <?php if($gest_boutik==1 || isset($mat_shop)): // zone des gerant de boutique?>
                     <li>
                         <a href="javascript: void(0);" class="has-arrow waves-effect">
@@ -131,6 +155,14 @@
 
                 <!-- permission admin -->
                 <?php if($gest_boutik==0 && empty($mat_shop)): ?>
+
+                <!-- // 14/04/2025 mise a jour -->
+                <li>
+                    <a href="products" class="waves-effect">
+                        <i class="dripicons-calendar"></i>
+                        <span>Produits ajouter </span>
+                    </a>
+                </li>  
                  <!-- zone d'ajout des produits -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow waves-effect">
@@ -150,9 +182,10 @@
                 
                 <!-- ------------------------------------------------- -->
                 <!-- ajouter 03/02/2023 -->
-                <li class="menu-title">Paramettre</li>
+                <?php  if($ismagasinier=='on' || $id_role== '1' || $iscaisser=='on' || $iscommercial=='on'): ?>
+                    <li class="menu-title">Paramettre</li>
                 
-                <?php if($gest_boutik==1 || !empty($mat_shop)): // zone des gerant de boutique?>
+                    <?php if($gest_boutik==1 || !empty($mat_shop)): // zone des gerant de boutique?>
 
                             <!-- zone de selection des produits par un gerant pour sa boutique -->
                     <li>
@@ -179,12 +212,13 @@
                     
                     <?php endif ?>
                    
-                    <li> 
-                        <a href="option" class=" waves-effect">
-                            <i class="fas fa-cog"></i>
-                            <span>Options</span>
-                        </a>
-                    </li>
+                        <li> 
+                            <a href="option" class=" waves-effect">
+                                <i class="fas fa-cog"></i>
+                                <span>Options</span>
+                            </a>
+                        </li>
+                <?php endif?>
                     
 
             </ul>

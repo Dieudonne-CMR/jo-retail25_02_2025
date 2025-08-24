@@ -59,11 +59,14 @@
                                     </ol>
                                 </div>
                             </div>
-                            <?php /*<div class="col-sm-6">
+                            <div class="col-sm-6">
                                 <div class="float-end d-none d-sm-block">
-                                    <a href="#" class="btn btn-success">Add Widget</a>
+                                    <button class="btn btn-success" onclick="window.history.back()"> &lt;- Retour</button>
+                                    <a href="liste-gerant" class="btn btn-success">Liste des membres</a>
                                 </div>
-                            </div> */ ?>
+                              
+
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -128,16 +131,41 @@
                                                     </div>
                                                 </div>
                                                 <div class="row mb-3">
-                                                        <label for="example-tel-input" class="col-sm-2 col-form-label">Role</label>
-                                                        <div class="col-sm-10">
-                                                            <select class="form-control select2" required name="role">
-                                                                <option selected="" disabled="" value="">--Sélectionner--</option>
-                                                                <?php foreach (select_table('role') as $value): ?>
-                                                                    <option value="<?= $value->id ?>" <?= $value->id == '2' ?  'selected' : '' ?>><?= $value->role ?></option>
-                                                                <?php endforeach ?>
-                                                            </select>
-                                                        </div>
+                                                    <label for="example-tel-input" class="col-sm-2 col-form-label">Role</label>
+                                                    <div class="col-sm-10">
+                                                        <select class="form-control select2" required name="role">
+                                                            <option selected="" disabled="" value="">--Sélectionner--</option>
+                                                            <?php foreach (select_table('role') as $value): ?>
+                                                                <option value="<?= $value->id ?>" <?= $value->id == '2' ?  'selected' : '' ?>><?= $value->role ?></option>
+                                                            <?php endforeach ?>
+                                                        </select>
+                                                    </div>
+                                                    
                                                 </div>
+                                                <!-- <div class="col-lg-12"> -->
+                                                
+                                                    <div class="row  mb-3 ">
+                                                        <h5 class="font-size-14 mb-3 col-sm-2">Options attribués</h5>
+                                                        <div class="d-flex col-sm-10">
+                                                            <div class="square-switch">
+                                                                <span>Commercial</span>
+                                                                <input type="checkbox" name="iscommercial" id="square-switch1" switch="none" >
+                                                                <label for="square-switch1" data-on-label="OUi" data-off-label="Non"></label> 
+                                                            </div>
+                                                            <div class="square-switch">
+                                                                <span>Caissier</span>
+                                                                <input type="checkbox" name="iscaissier" id="square-switch2" switch="info" > 
+                                                                <label for="square-switch2" data-on-label="OUI" data-off-label="Non"></label>  
+                                                            </div>
+                                                            <div class="square-switch">
+                                                                <span>Magasiner</span>
+                                                                <input type="checkbox" name="ismagasiner" id="square-switch3" switch="bool" > 
+                                                                <label for="square-switch3" data-on-label="OUI" data-off-label="Non"></label> 
+                                                            </div>
+                                                           
+                                                        </div>
+                                                    </div>
+                                                <!-- </div> -->
 
                                             <div>
                                                 <button class="btn btn-primary" type="submit" name="soumettre">Enregistrer</button>

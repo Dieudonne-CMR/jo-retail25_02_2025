@@ -160,13 +160,20 @@ function update_table_where_2($nom_table ,$nom_champ, $val_champ_modifier, $cham
 }
 // -----calcule remise
 function renise_prix($prix,$remise=null){
-   $montant = $prix - ($prix*$remise)/100;
+   $montant = $prix - $remise;
    return number_format(intval($montant) , 0, ',', ' ').' Fcfa';
 }
 
-//------- Calcule le reste à pqyer
+//------- Calcule le reste à payer
+/*
+    $prixDevis : le prix total du devis
+    $remise : la remise appliquée (en valeur absolue)
+    $montantRecu : le montant déjà reçu
+    Retourne le montant restant à payer (ne peut pas être négatif)
+    reste_a_payer: retourne un entier {0, 1000, 2500, ...}
+*/
 function reste_a_payer($prixDevis,$remise,$montantRecu){
-    $val= (intval($prixDevis) - (intval($prixDevis) * intval($remise) ) /100 ) - intval($montantRecu);
+    $val= (intval($prixDevis) -  (intval($remise)  + intval($montantRecu)));
     if($val<0):
         $val=0;
     else:
@@ -174,4 +181,16 @@ function reste_a_payer($prixDevis,$remise,$montantRecu){
     endif;
     return $val;
 }
-
+//------- Calcule le reste à payer avec la remise deja en prix
+/*
+    rest_payer: retourne une chaine de carractaire {0 frs, 1000 Frs, 2500 Frs, ...}
+*/
+ function rest_payer($prixDevis,$remise,$montantRecu){
+        $val= renise_prix( intval($prixDevis) - intval($remise) - intval($montantRecu));
+        if($val<0):
+            $val=0;
+        else:
+            $val= $val;
+        endif;
+        return $val;
+    }

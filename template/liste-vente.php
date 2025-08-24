@@ -53,7 +53,7 @@
                                      <h4>Vente</h4>
                                          <ol class="breadcrumb m-0">
                                              <li class="breadcrumb-item"><a href="javascript: void(0);">Caissier</a></li>
-                                             <li class="breadcrumb-item"><a href="javascript: void(0);">Mes Recettes</a></li>
+                                             <li class="breadcrumb-item"><a href="javascript: void(0);">Mes Recettesproduits_boutique</a></li>
                                              <li class="breadcrumb-item active">Liste</li>
                                          </ol>
                                  </div>

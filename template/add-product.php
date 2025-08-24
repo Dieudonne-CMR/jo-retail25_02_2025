@@ -52,7 +52,10 @@
         <!-- Begin page -->
         <div id="layout-wrapper">
 
-        <?php include_once "includes/header.php" ?>
+        <?php include_once "includes/header.php";
+         $ok = isset($_SESSION['ok']) ?  $_SESSION['ok'] : '';
+         unset($_SESSION['ok']);
+        ?>
 
             <!-- ========== Left Sidebar Start ========== -->
            
@@ -72,6 +75,7 @@
                              <div class="col-sm-6">
                                  <div class="page-title">
                                      <h4>Jo Retail</h4>
+                                     <h3><a href="home" class='btn btn-success'> voir les produits ajoutés</a></h3>
                                          <ol class="breadcrumb m-0">
                                              <li class="breadcrumb-item"><a href="javascript: void(0);">Add Product</a></li>
                                              <!-- <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li> -->
@@ -116,7 +120,7 @@
                                                     <th>Prix_Vente</th>
                                                     
                                                     <th>Quantite</th>
-                                                    <th>Action</th>
+                                                    <!-- <th>Action</th> -->
                                                 </tr>
                                                 </thead>
             
@@ -138,19 +142,21 @@
                                                     <td> <?php echo $value -> prix_achat; ?> </td>
                                                     <td> <?php echo $value -> prix_de_vente; ?> </td>
                                                     
-                                                    <form class="add-to-cart-form" method='post' action='select_produit'>
-
-                                                        <td> 
-                                                            <input class="form-control" type='number' name='quantite' required>  
-                                                        </td>
-
+                                                    
+                                                    <!-- <td> 
+                                                        </td> -->
+                                                        
                                                         <td>         
-                                                            <input type="hidden" name="mat_shop" value="<?= $mat_shop ?>">
-                                                            <input type="hidden" name="mat_produit" value="<?= $mat_produit ?>">       
-                                                            <button class="btn btn-primary" name='submit' type="submit">Selectionner</button>
+                                                            <form class="add-to-cart-form" method='post' action='select_produit'>
+                                                                <input class="form-control" type='number' name='quantite' required>  
+                                                                <input type="hidden" name="mat_shop" value="<?= $mat_shop ?>">
+                                                                <input type="hidden" name="mat_type" value="<?= $mat_type ?>">
+                                                                
+                                                                <input type="hidden" name="mat_produit" value="<?= $mat_produit ?>">       
+                                                                <button class="btn btn-primary" name='submit' type="submit">Selectionner</button>
+                                                            </form>
                                                         </td>
 
-                                                    </form>
                                                 </tr>
                                                     
                                                     <?php endforeach; ?>
@@ -256,6 +262,28 @@
  
 
         <script src="assets/js/app.js"></script>
+
+        <script>
+        // message d'alerte
+        <?php if ($ok == 'ok'): 
+
+            ?>
+            Swal.fire({
+                icon: 'success',
+                title: 'Succès',
+                text: 'Produit ajouté dans la boutique !',
+            })
+            // .then(() => {
+            //     window.open('pages-devis', '_blank');
+            //     // window.location.href = 'accueil_sup_ad';
+            //     setTimeout(function() {
+                
+            //         window.location.href = "vide_panier"; // Remplacez par l'URL de destination
+            //     }, 20000);
+            //     // window.open('accueil_sup_ad',);
+            // });
+        <?php endif ?>
+    </script>
 
 
     </body>

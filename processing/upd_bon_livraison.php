@@ -9,8 +9,8 @@ if(isset($_POST['livre'])){
                         'Mat_Com' => $Mat_Com
                 ]
                 );
-                
-                header("Location: liste-bons-livraison");
+
+                header("Location: pages-bon-livre/".$Mat_Com);
                 exit();
 }
 ?>

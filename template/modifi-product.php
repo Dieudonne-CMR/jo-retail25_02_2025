@@ -241,7 +241,7 @@
                                                             <?php endif; ?>
 
 
-                                                            <form action="aj_produits_super-admin" id="" method="post" enctype="multipart/form-data">
+                                                            <form action="udp_produits_super-admin" id="" method="post" enctype="multipart/form-data">
 
                                                                 <div class="row">
                                                                     <div class="col-sm-4 mb-2">
@@ -252,14 +252,14 @@
                                                                                 echo "Gamme"; ?>
                                                                             <?php endif; ?>
                                                                         </label>
-                                                                        <select class="form-select" name="gamme" required>
+                                                                        <select class="form-select" name="nom_gamme" required>
 
                                                                             <option selected="" disabled="" value="">--Sélectionner--</option>
 
                                                                             <?php foreach (select_table_where('gamme_produit', 'mat_type', $mat_type) as $gam) : //requete permettant de trier les gammes en fonction du type de produit
                                                                                 $nom_gamme = $gam->nom_gamme;
                                                                                 $mat_gamme = $gam->mat_gamme; ?>
-                                                                                <option value="<?= $gam->mat_gamme ?>"><?= $gam->nom_gamme ?></option>
+                                                                                <option value="<?= $nom_gamme ?>" <?= $nom_gamme == $product[0]->nom_gamme ? 'selected' : '' ; ?>><?= $gam->nom_gamme ?></option>
                                                                             <?php endforeach; ?>
 
                                                                         </select>
@@ -274,13 +274,14 @@
                                                                                 echo "Dimension"; ?>
                                                                             <?php endif; ?>
                                                                         </label>
-                                                                        <select class="form-select" name="dimension" required>
+                                                                        <select class="form-select" name="nom_dim" required>
                                                                             <option selected="" disabled="" value="">--Sélectionner--</option>
-
                                                                             <?php foreach (select_table_where('dimensions', 'mat_type', $mat_type) as $dim) : //requete permettant de trier les dimensions en fonction du type de produit
                                                                                 $mat_dim = $dim->mat_dim;
-                                                                                $nom_dim = $dim->dimension; ?>
-                                                                                <option value="<?= $dim->mat_dim ?>"><?= $dim->dimension ?></option>
+                                                                                $nom_dim = $dim->dimension; 
+                                                                               
+                                                                                ?>
+                                                                                <option value="<?=  $nom_dim ?>"  <?= $nom_dim == $product[0]->dimensions ? 'selected' : '' ; ?>><?= $dim->dimension ?></option>
                                                                             <?php endforeach; ?>
 
                                                                         </select>
@@ -300,7 +301,7 @@
                                                                             <?php foreach (select_table_where('epaisseur', 'mat_type', $mat_type) as $ep) :
                                                                                 $mat_epaisseur = $ep->mat_epaisseur;
                                                                                 $nom_epaisseur = $ep->epaisseur ?>
-                                                                                <option value="<?= $ep->epaisseur ?>"><?= $ep->epaisseur ?></option>
+                                                                                <option value="<?= $ep->epaisseur ?>" <?= $nom_epaisseur == $product[0]->epaisseur ? 'selected' : '' ; ?>><?= $ep->epaisseur ?></option>
                                                                             <?php endforeach; ?>
 
                                                                         </select>
@@ -333,15 +334,15 @@
                                                                     <div class="col-sm-4 mb-3">
                                                                         <div class="fallback">
                                                                             <label class="form-label" for="productdesc">Prix Achat</label>
-                                                                            <input type="number" id="prix_achat" name="prix_achat" step="0.01" onchange="calculerPrixVente()" required class="form-control" />
+                                                                            <input type="number" id="prix_achat" name="prix_achat" step="0.01" value="<?=$product[0]-> prix_achat?>" onchange="calculerPrixVente()" required class="form-control" />
                                                                         </div>
 
                                                                     </div>
 
                                                                     <div class="col-sm-4 mb-3">
                                                                         <div class="fallback">
-                                                                            <label class="form-label" for="productdesc">Coef. de vente</label>
-                                                                            <input type="number" id="coef_vente" name="coef_vente" step="0.01" onchange="calculerPrixVente()" required class="form-control" />
+                                                                            <label class="form-label" for="productdesc">Coef. de vente  </label>
+                                                                            <input type="number" id="coef_vente" name="coef_vente" step="0.01" value="<?= $product[0]-> Coef_vente ?>" onchange="calculerPrixVente()" required class="form-control" />
                                                                         </div>
 
                                                                     </div>
@@ -349,17 +350,7 @@
                                                                     <div class="col-sm-4 mb-3">
                                                                         <div class="fallback">
                                                                             <label class="form-label" for="productdesc">Prix de vente</label>
-                                                                            <input type="text" id="prix_vente" required name="prix_vente" class="form-control" />
-                                                                        </div>
-
-                                                                    </div>
-
-
-                                                                    <div class="col-sm-4 mb-3">
-                                                                        <div class="fallback">
-
-                                                                            <!-- <label class="form-label" for="productdesc">Remise</label>  -->
-                                                                            <input type="hidden" name="remise" class="form-control" />
+                                                                            <input type="text" id="prix_vente" value="<?= $product[0]-> prix_de_vente ?>" required name="prix_vente" class="form-control" />
                                                                         </div>
 
                                                                     </div>
@@ -370,24 +361,31 @@
 
                                                                 <?php //if ($mat_type == 'Type-125'):
                                                                 ?>
+                                                                 <div class='col-sm-12 mb-3'>
+                                                                        <div class='fallback'>
+                                                                            <label class='form-label' for='productdesc'>Nom du produit</label>
+                                                                            <input type='text' id='nom_produit'  name='nom_produit' value="<?= $product[0]->nom_du_produit ?>" placeholder='Entrez le nom du produit' class='form-control' />
+                                                                        </div>
+                                                                    </div>
 
                                                                 <div class="mb-3">
                                                                     <label class="form-label" for="productdesc">Description du Produit</label>
-                                                                    <textarea class="form-control" name="description" id="productdesc" rows="5" placeholder="Entrez la description de votre produit"></textarea>
+                                                                    <textarea class="form-control" name="description" id="productdesc" rows="5" placeholder="Entrez la description de votre produit"><?= $product[0]-> description_produit ?></textarea>
                                                                 </div>
                                                                 <?php //endif; 
                                                                 ?>
 
                                                                 <div class="tab-pane" id="product-img">
                                                                     <h4 class="header-title">Images du Produit</h4>
-                                                                    <p class="card-title-desc">Télécharger les images de votre Produit</p>
+                                                                    <p class="card-title-desc">Télécharger les images de votre Produit </p>
 
                                                                     <div class="row">
                                                                         <div class="col-sm-4 mb-3">
                                                                             <div class="fallback">
-                                                                                <input type="file" name="images[]" class="form-control" id="imgUpload1" accept="image/*" required />
+                                                                                <input type="file" name="images[]" class="form-control" id="imgUpload1" accept="image/*" />
                                                                             </div>
                                                                             <!-- voir image avant de soumettre -->
+                                                                            <img  class="mt-3" src="<?= $image_produit . $product[0]->Img1 ?>" alt="Aperçu de l'image" style="max-width: 100px;">
                                                                             <img id="imgPreview1" class="mt-3" src="" alt="Aperçu de l'image" style="max-width: 100px; display: none;">
                                                                         </div>
 
@@ -396,21 +394,27 @@
                                                                                 <input type="file" name="images[]" class="form-control" id="imgUpload2" accept="image/*" />
                                                                             </div>
                                                                             <img id="imgPreview2" class="mt-3" src="" alt="Aperçu de l'image" style="max-width: 100px; display: none;">
+                                                                            <img  class="mt-3" src="<?= $image_produit . $product[0]->Img2 ?>" alt="Aperçu de l'image" style="max-width: 100px;">
+                                                                            
                                                                         </div>
 
                                                                         <div class="col-sm-4 mb-3">
+                                                                            
                                                                             <div class="fallback">
                                                                                 <input type="file" name="images[]" class="form-control" id="imgUpload3" accept="image/*" />
                                                                             </div>
                                                                             <img id="imgPreview3" src="" class="mt-3" alt="Aperçu de l'image" style="max-width: 100px; display: none;">
+                                                                            <img  src="<?=$image_produit . $product[0]->Img3 ?>" class="mt-3" alt="Aperçu de l'image" style="max-width: 100px;">
                                                                         </div>
                                                                     </div>
-                                                                    <input type="hidden" name='mat_type' value="<?php echo $mat_type ?>">
-                                                                    <input type="hidden" name='mat_gamme' value="<?php echo $mat_gamme ?>">
+                                                                    <input type="hidden" name="mat_produit" value="<?= $mat_produit ?>">
                                                                     <input type="hidden" name='nom_type' value="<?php echo $nom_type ?>">
+                                                                    <input type="hidden" name='mat_type' value="<?php echo $mat_type ?>">
+                                                                    <?php /*
+                                                                    <input type="hidden" name='mat_gamme' value="<?php echo $mat_gamme ?>">
                                                                     <input type="hidden" name='nom_gamme' value="<?php echo $nom_gamme ?>">
                                                                     <input type="hidden" name='nom_dim' value="<?php echo $nom_dim ?>">
-                                                                    <input type="hidden" name='nom_epaisseur' value="<?php echo $nom_epaisseur ?>">
+                                                                    <input type="hidden" name='nom_epaisseur' value="<?php echo $nom_epaisseur ?>"> */?>
                                                                 </div>
                                                                 <ul class="pager wizard twitter-bs-wizard-pager-link">
                                                                     <li class="next"><button class="btn btn-primary" type='submit' name="enregistrer">Enregistrer</button></li>
@@ -473,11 +477,11 @@
                     const coef = parseFloat(document.getElementById('coef_vente').value) || 0;
 
                     // Calculer le prix total
-                    const prixVente = prixAchat + prixAchat * (coef / 100);
+                    // const prixVente = prixAchat + prixAchat * (coef / 100);
+                    // // Afficher le résultat dans le champ Prix Total Math.round(nombre * 100) / 100;
+                    // document.getElementById('prix_vente').value = Math.round((prixVente.toFixed(2)) * 100) / 100;
 
-                    // Afficher le résultat dans le champ Prix Total Math.round(nombre * 100) / 100;
-                    document.getElementById('prix_vente').value = Math.round((prixVente.toFixed(2)) * 100) / 100;;
-                    // document.getElementById('prix_vente').value = prixVente.toFixed(2);
+                    document.getElementById('prix_vente').value = prixAchat * coef;
                 }
             </script>
 
@@ -489,7 +493,7 @@
                         title: 'Succès',
                         text: 'Produit Ajouté avec succès !',
                     }).then(() => {
-                        window.location.href = 'products';
+                        // window.location.href = 'products';
                     });
                 <?php endif ?>
             </script>

@@ -42,6 +42,7 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
         <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
         <!-- App Css-->
         <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+        
 
 
     </head>
@@ -97,7 +98,7 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                          <div class="row align-items-center">
                              <div class="col-sm-6">
                                  <div class="page-title">
-                                     <h4><?php echo $titre; ?></h4>
+                                     <h4>Bon de livraison</h4>
                                          <ol class="breadcrumb m-0">
                                              <li class="breadcrumb-item"><a href="javascript: void(0);">Jo-Retail</a></li>                                            
                                              <li class="breadcrumb-item active">Bon De Livraison</li>
@@ -106,8 +107,8 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                              </div>
                              <div class="col-sm-6">
                                 <div class="float-end d-none d-sm-block">
-                                    <a href="panier" class="btn btn-success">Panier <i class="dripicons-basket"> <span id="panier"><?= isset($_SESSION['panier'][$mat_shop]) ? sizeof($_SESSION['panier'][$mat_shop]): 0 ?></span></i></a>
-                                    <a href="vide_panier" class="btn btn-danger">Vider <i class="dripicons-basket"> </i></a>
+                                    <button class="btn btn-success" onclick="window.history.back()"> &lt;- Retour</button>
+                                    <a href="liste-gerant" class="btn btn-success">Liste des membres</a>
                                 </div>
                              </div>
                          </div>
@@ -159,7 +160,6 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                                                             <th>Nom Client</th>
                                                             <th>Total</th>
                                                             <th>Statut Payement </th>
-                                                            <th>Facture</th>
                                                             <th style="width: 120px;">Action</th>
                                                         </tr>
                                                     </thead>
@@ -167,8 +167,9 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                                                     <?php 
                                                         foreach(array_reverse($recup) as $ky=>$value): 
                                                         $info_status= select_table_where('type_paiement', 'mat_type', $value-> statut_paiement)[0];
+                                                        $info_client= select_table_where('client', 'mat_client', $value-> mat_client)[0];
                                                         ?>
-                                                        <tr class="<?= $value-> date_payement == date('Y-m-d') ?'bg-success' :'' ?>">
+                                                        <tr class="<?= $value-> date_payement == date('Y-m-d') ?' bg-success ' :'' ?>">
                                                         
                                                             <td>
                                                                 <div class="form-check">
@@ -184,7 +185,7 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                                                             <td><?= select_table_where('client','mat_client', $value->mat_client)[0]->nom; ?></td>
                                                             
                                                             <td> 
-                                                               <?=$value->Montant_recu."FCFA";?>
+                                                               <?= renise_prix( $value->Montant_recu) ." FCFA";?>
                                                             </td>
                                                             <td>
                                                                 <!-- 28/02/2025 -->
@@ -195,19 +196,156 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                                                                 <?php endif ?>
                                                             </td>
                                                             <td>
-                                                                <button class="btn btn-light btn-rounded"><a href="<?= $chemin_dossier.'/'. $value -> facture_pdf ?>">Télécharger</a>
-                                                                <i class="mdi mdi-download ms-2"></i></button>
-                                                            </td>
-                                                            <td id="tooltip-container1">
-                                                                <!-- 28/02/2025 -->
+                                                                
+
+                                                                <!-- Extra Large modal -->
                                                                 <?php if(reste_a_payer($value->Prix, $value->remise, $value->Montant_recu)==0): ?>
-                                                                    <form method='post' action='livrer'>
-                                                                        <input type="hidden" name='Mat_Com' value='<?=$value->Mat_Com?>'>
-                                                                        <input type='submit' name='livre' class="bouton-livrer" value='Archivé' />
-                                                                    </form>
+                                                                    <button type="button" class="btn btn-primary btn-sm waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".<?= $value-> Mat_Com?>">Valider la livraison</button>
                                                                 <?php endif ?>
-                                                                <!-- <a href="javascript:void(0);" class="me-3 text-primary" data-bs-container="#tooltip-container1" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="mdi mdi-pencil font-size-18"></i></a>
-                                                                <a href="javascript:void(0);" class="text-danger" data-bs-container="#tooltip-container1" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="mdi mdi-trash-can font-size-18"></i></a> -->
+                                                                <!--  Modal content for the above example -->
+                                                                <div class="modal fade <?= $value-> Mat_Com?>" tabindex="-1" role="dialog" aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-xl">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h5 class="modal-title mt-0" id="myExtraLargeModalLabel"> Facture N° <?=$value->Mat_Com?> de  [ <b> <?= $info_client->nom?></b> ] </h5>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                                                                    
+                                                                                </button>
+                                                                            </div>
+                                                                            <div class="card">
+                                                                                <div class="card-body">
+                                                                                    <div class="table-responsive">
+                                                                                    
+                                                                                        <table class="table table-centered mb-0 table-nowrap">
+                                                                                            <thead class="bg-light">
+                                                                                            <?php // var_dump($produit_com);?>
+                                                                                                <tr>
+                                                                                                    <th style="width: 120px">Image</th>
+                                                                                                    <th>Nom_ du Produit</th>  
+                                                                                                    <th>Prix de Vente</th>
+                                                                                                    <th>Quantité</th>
+                                                                                                    <th>Total</th>
+                                                                                                </tr>
+                                                                                            </thead><!-- end thead -->
+                                                                                            <tbody>
+                                                                                            
+                                                                                            <?php
+                                                                                            
+                                                                                
+                                                                                                
+                                                                                                //--- initialisation du montant total
+                                                                                                $produit_com = explode('/#',$value->Produit_acheter);
+                                                                                                // var_dump(sizeof($produit_com));
+                
+                                                                                                $montant_total= 0;
+                                                                                                $info_commande['produit_devic'][$value-> Mat_Com] = [];
+                                                                                                for($i=0;$i<sizeof($produit_com)-1; $i++):
+                                                                                                    $mat_produ= explode('/q#', $produit_com[$i]);
+                                                                                                    // var_dump($mat_produ);
+                                                                                                    //matricule du produit
+                                                                                                    $mat_produ1=$mat_produ[0];
+                
+                                                                                                    $quantite= explode('/pu#',@$mat_produ[1]);
+                                                                                                    //-quantite de produit
+                                                                                                    $quantite1= @$quantite[0];
+                                                                                                    //-prix unitaire
+                                                                                                    $prix_unitaire= @$quantite[1];
+                                                                                                    //-----prix d'achat ;
+                                                                                                    $prix= intval(@$quantite[0]) *  intval(@$quantite[1]);
+                                                                                                
+                                                                                                    $recup_info_produit = @select_table_where('produicts_all', 'mat_produit', $mat_produ[0])[0]; //--- on recupere le nom de chaque type de produit pour l'afficher ensuite 
+                                                                                                    // Montant total de la command
+                                                                                                    $montant_total = $montant_total + $prix;
+                                                                                                    //--- Nom du type de produits
+                                                                                                    // les produits 
+                                                                                                    //------------------- recuperation des matricule du produits et la quantité
+                                                                                                    $info_commande['produit_devic'][$value-> Mat_Com][] = [
+                                                                                                        'mat_product'=>$mat_produ1,
+                                                                                                        'quantite' =>$quantite1 
+                                                                                                    ];
+                                                                                                    //----------fin
+                
+                                                                                                    
+                                                                                                    $nom_type= @select_table_where('type_produit', 'mat_type', @$recup_info_produit->mat_type)[0]->nom_type;
+                                                                                                ?>
+                
+                                                                                                    <tr>
+                                                                                                        <td>
+                                                                                                            <img src="<?= $image_produit . $recup_info_produit -> Img1 ?>" alt="product-img"
+                                                                                                                title="product-img" class="avatar-md" />
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <h5 class="font-size-14 text-truncate"> <?= @$recup_info_produit->nom_produit ?> | <?=  @$recup_info_produit -> nom_gamme ?> | <?= @$recup_info_produit -> dimensions ?> </h5>
+                                                                                                        </td>
+                                                                                                        
+                                                                                                        <!-- Prix de unitaire d'un produits -->
+                                                                                                        <td>
+                                                                                                            <?= $prix_unitaire ?>
+                                                                                                        </td>
+                                                                                                        
+                                                                                                        <!-- les bouton plus (+) et moin (-) -->
+                                                                                                        <td>
+                                                                                                            <?=  $quantite1 ?>
+                                                                                                        </td>
+                                                                                                        
+                                                                                                        <!-- Affiche le totale de produit -->
+                                                                                                        <td>
+                                                                                                            <?=  $prix ?>
+                                                                                                        </td>
+                                                                                                
+                                                                                                    </tr><!-- end tr -->
+                                                                                                
+                                                                                                    <?php endfor; ?>
+                                                                                                
+                                                                                                
+                                                                                                    <tr class="bg-light text-end">
+                                                                                                    
+                                                                                                        <th scope="row" colspan="4">
+                                                                                                            Total :
+                                                                                                        </th>
+                                                                                                        <!-- affiche la sommes la somme total du panier  -->
+                                                                                                        <td id="total-panier">
+                                                                                                            <?= renise_prix($montant_total) ?>  Fcfa
+                                                                                                        </td>
+                                                                                                    </tr><!-- end tr --> 
+                                                                                                    <tr class="bg-light text-end">
+                                                                                                    
+                                                                                                        <th scope="row" colspan="4">
+                                                                                                            Remise  :
+                                                                                                        </th>
+                                                                                                        <!-- affiche la sommes la somme total du panier  -->
+                                                                                                        <td id="total-panier">
+                                                                                                            <?= $value-> remise ?> %
+                                                                                                        </td>
+                                                                                                    </tr><!-- end tr --> 
+                                                                                                    <tr class="bg-light text-end">
+                                                                                                    
+                                                                                                        <th scope="row" colspan="4">
+                                                                                                            Montant à payer :
+                                                                                                        </th>
+                                                                                                        <!-- affiche la sommes la somme total du panier  -->
+                                                                                                        <td id="total-panier">
+                                                                                                            <?= renise_prix($montant_total, $value-> remise)  ?> Fcfa
+                                                                                                        </td>
+                                                                                                    </tr><!-- end tr --> 
+                
+                                                                                            </tbody><!-- end tbody -->
+                                                                                        </table><!-- end table -->
+                                                                                        <br>
+                                                                                        <!-- 28/02/2025 -->
+                                                                                        <?php if(reste_a_payer($value->Prix, $value->remise, $value->Montant_recu)==0): ?>
+                                                                                            <form method='post' action='livrer'>
+                                                                                                <input type="hidden" name='Mat_Com' value='<?=$value->Mat_Com?>'>
+                                                                                                <input type='submit' name='livre' class="bouton-livrer" value='Valider la livraison' />
+                                                                                            </form>
+                                                                                        <?php endif ?>
+                                                                                        
+                                                                                    </div>
+                                                                                </div><!-- end cardbody -->
+                                                                            </div><!-- end card -->
+                                                                        </div><!-- /.modal-content -->
+                                                                    </div><!-- /.modal-dialog -->
+                                                                </div><!-- /.modal -->
                                                             </td>
                                                             
                                                         </tr>
@@ -243,6 +381,10 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
         <!-- Right bar overlay-->
         <div class="rightbar-overlay"></div>
 
+           <!-- Responsive examples -->
+           <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+       
+
         <!-- JAVASCRIPT -->
          
         <script src="assets/libs/jquery/jquery.min.js"> </script>
@@ -266,6 +408,7 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
          <!-- Required datatable js -->
          <script src="assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
          <script src="assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+         <script src="assets/js/pages/datatables.init.js"></script>   
          <!-- Buttons examples -->
          <script src="assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
          <script src="assets/libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
@@ -275,12 +418,12 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
          <script src="assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
          <script src="assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
          <script src="assets/libs/datatables.net-buttons/js/buttons.colVis.min.js"></script>
-         <!-- Responsive examples -->
-         <script src="assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+      
+
          <script src="assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
          <script src="assets/js/pages/ecommerce-datatables.init.js"></script>
+
           <!-- Datatable init js -->
-        <script src="assets/js/pages/datatables.init.js"></script>   
         <script src="assets/js/app.js"></script>
     <!-- ligne de gestion de l'ajout au pagnier -->
        

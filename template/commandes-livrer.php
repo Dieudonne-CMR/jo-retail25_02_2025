@@ -171,7 +171,7 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                                                         foreach(array_reverse($recup) as $ky=>$value):
                                                             $info_status= select_table_where('type_paiement', 'mat_type', $value-> statut_paiement)[0];
                                                         ?>
-                                                        <tr class="<?= $value-> date_bon_livraison == date('Y-m-d') ?'bg-danger' :'' ?>">
+                                                        <tr class="<?= $value-> date_bon_livraison == date('Y-m-d') ?'bg-primary' :'bg-danger' ?>">
                                                         
                                                             <td>
                                                                 <div class="form-check">
@@ -199,7 +199,7 @@ $recup = $DB->query("SELECT * FROM commandes WHERE 	Mat_Shop = :mat_boutik AND i
                                                             <td id="tooltip-container1">
                                                             <form method='post' action='non-livrer'>
                                                               <input type="hidden" name='Mat_Com' value='<?=$value->Mat_Com?>'>
-                                                              <input type='submit' name='livre' class="bouton-livrer" value='Desarchivé' />
+                                                              <input type='submit' name='livre' class="btn btn-danger" value='Desarchivé' />
                                                             </form>
                                                                 <!-- <a href="javascript:void(0);" class="me-3 text-primary" data-bs-container="#tooltip-container1" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="mdi mdi-pencil font-size-18"></i></a>
                                                                 <a href="javascript:void(0);" class="text-danger" data-bs-container="#tooltip-container1" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="mdi mdi-trash-can font-size-18"></i></a> -->

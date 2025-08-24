@@ -18,6 +18,12 @@ else:
     $permission=$membre[0]->Permission;
     $mat_membre=$membre[0]->Matricule;
     $id_role=$membre[0]->Role;
+    //-------------27/03/2025------------------------
+    $iscommercial=$membre[0]->iscommercial;
+    $iscaisser=$membre[0]->iscaisser;
+    $ismagasinier=$membre[0]->ismagasinier;
+    //---------------fin --------------
+    // var_dump( $iscommercial, $iscaisser, $ismagasinier, $id_role);
 
     //---- 04/02/2025---permettre de switcher entre les boutiques 
     if (isset($_SESSION['mat_shop'])) {
@@ -35,14 +41,19 @@ else:
 
     // var_dump($mat_shop);
 
-    if(isset($mat_shop)):
+    if(!empty($mat_shop)):
+        
         $info_boutique = select_table_where('shop','Mat_Shop ',$mat_shop);
         $nom_shop = $info_boutique[0]->Nom_Shop;
         $localisation = $info_boutique[0]->Localisation;
         $email = $info_boutique[0]->Email;
         $telphone = $info_boutique[0]->Telephone;
         $logo = $info_boutique[0]->logo;
-
+        
+       
+    else:
+        //=====---------28/03/2025---------------
+        // header("location:pages-erreur");
     endif;
 
 

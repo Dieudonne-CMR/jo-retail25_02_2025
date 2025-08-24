@@ -124,6 +124,7 @@
                                                         <th>Boutique</th>
                                                         <th></th>
                                                         <th>Role</th>
+                                                        <th>Commercial| Caissier| Magasiner</th>
                                                         <th></th>
                                                         <th>Matricule/Password</th>
                                                     </tr>
@@ -160,6 +161,26 @@
                                                                             <option value="<?= $value->id ?>" <?= $value->id == $valu->Role ?  'selected' : '' ?>><?= $value->role ?></option>
                                                                         <?php endforeach ?>
                                                                     </select>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="d-flex col-sm-10" >
+                                                                        <div class="square-switch">
+                                                                            
+                                                                            <input type="checkbox" name="iscommercial" id="square-switch<?= $i ?>a" switch="none" <?= @$valu->iscommercial=='on'? 'checked' :'' ?> >
+                                                                            <label for="square-switch<?= $i ?>a" data-on-label="OUi" data-off-label="Non"></label> 
+                                                                        </div>
+                                                                        <div class="square-switch">
+                                                                            
+                                                                            <input type="checkbox" name="iscaissier" id="square-switch<?= $i ?>b" switch="info" <?= @$valu->iscaisser =='on'? 'checked' :'' ?> > 
+                                                                            <label for="square-switch<?= $i ?>b" data-on-label="OUI" data-off-label="Non"></label>  
+                                                                        </div>
+                                                                        <div class="square-switch">
+                                                                            
+                                                                            <input type="checkbox" name="ismagasiner" id="square-switch<?= $i ?>c" switch="bool" <?= @$valu->ismagasinier =='on'? 'checked' :'' ?> > 
+                                                                            <label for="square-switch<?= $i ?>c" data-on-label="OUI" data-off-label="Non"></label> 
+                                                                        </div>
+                                                                    
+                                                                    </div>
                                                                 </td>
                                                                 <td>
                                                                     <input type='hidden' name='Matricule' value='<?= $valu->Matricule ?>'>

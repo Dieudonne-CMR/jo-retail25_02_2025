@@ -35,24 +35,25 @@
             $DB->query("INSERT INTO produicts_all (mat_type, nom_produit, mat_gamme, nom_gamme,nom_du_produit, mat_produit, dimensions, epaisseur, prix_achat, Coef_vente, prix_de_vente, description_produit, remise, Img1, Img2, Img3) 
                         VALUES (:mat_type, :nom_produit, :mat_gamme, :nom_gamme,:nom_du_produit, :mat_produit, :dimensions, :epaisseur, :prix_achat, :Coef_vente, :prix_de_vente, :description_produit, :remise, :Img1, :Img2, :Img3)",
             [
+              'mat_type'=> $mat_type,
+              'nom_produit'=>$nom_type,
+              'mat_gamme'=> $mat_gamme,
+              'nom_du_produit'=> $nom_produitt,
               'mat_produit'=>$mat_produit,
+              'nom_gamme'=> $nom_gamme,
+              'dimensions'=> $nom_dim,
+              'epaisseur'=> $nom_epaisseur,
               'prix_achat'=>$prix_achat,
               'Coef_vente'=>$Coef_vente,
               'prix_de_vente'=>$prix_de_vente,
-              'Img1'=>$name_fille1,
-              'Img2'=>$name_fille2,
-              'Img3'=>$name_fille3,
-              'mat_type'=> $mat_type,
-              'mat_gamme'=> $mat_gamme,
-              'nom_gamme'=> $nom_gamme,
-              //--26/02/2025---
-              'nom_du_produit'=> $nom_produitt,
-              'dimensions'=> $nom_dim,
-              'epaisseur'=> $nom_epaisseur,
-              // 'taie'=> $taie,
               'description_produit'=> $description,
               'remise'=> $remise,
-              'nom_produit'=>$nom_type
+              
+              'Img1'=>$name_fille1,
+              'Img2'=>$name_fille2,
+              'Img3'=>$name_fille3
+              //--26/02/2025---
+              // 'taie'=> $taie,
             ]
           );
           

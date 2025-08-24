@@ -92,3 +92,78 @@ $liste_boutique = select_table('shop');
 
 // var_dump($gest_boutik);
 
+
+//===------------------ 10/03/2025 ------ Initioalisation de la sortie de caisse chaque mois ========================
+// var_dump(select_table_where('shop','Mat_Shop', $mat_shop)[0]->Nom_Shop);
+/*
+function initioalisation_sortie_caisse($mat_shop, $date_sans_jour)
+{
+    global $Db;
+    $recupre = select_table_where_2('sortie_caisse', 'mat_shop', $mat_shop, 'date', $date_sans_jour);
+    // var_dump($recupre);
+    if (sizeof($recupre) < 1) {
+        $mat_sortie = 'sortie-' . random_int(0, 8000012);
+    
+        // Préparation de la requête sécurisée
+            
+        $stmt = $Db->prepare("
+        INSERT INTO sortie_caisse (mat_shop, etat_caisse, date)
+        SELECT ?, etat_caisse, ?
+        FROM sortie_caisse  
+        WHERE mat_shop = ?
+        AND date_at BETWEEN DATE_FORMAT(NOW() - INTERVAL 1 MONTH, '%Y-%m-01') -- Début du mois précédent
+        AND LAST_DAY(NOW() - INTERVAL 1 MONTH) -- Fin du mois précédent
+        LIMIT 1
+    ");
+    
+    // Exécution avec les paramètres sécurisés
+    $stmt->execute([$mat_shop,$date_sans_jour,$mat_shop]);
+    };
+    return $recupre;
+    
+} */
+//-------- fin 10/03/2025 ------ Initioalisation de la sortie de caisse chaque mois ========================
+
+//--------- 21/08/2025 --Nouveau---- Initialisation de la caisse de la boutique chaque mois ========================
+// moyen de paiement.
+ $mayen_paiements = select_table('moyen_paiement');
+
+$date = date('Y-m-d');
+$date_sans_jour = date('Y-m');
+
+//--- Affiche la caisse de la boutique
+$caisse_shop = select_table_where_2('caisse_shop_mois', 'mat_shop', $mat_shop,'mois',$date_sans_jour);
+// $caisse_shop= select_table_where('caisse_shop_mois', 'mat_shop', $mat_shop);
+
+$caisse_mtn= @$caisse_shop[0]->Mtn;
+$caisse_orange= @$caisse_shop[0]->Orange;
+$caisse_caisse= @$caisse_shop[0]->Caisse;
+//--l'etat de la caisse tous les mois.
+$etat_caisse = $caisse_mtn + $caisse_orange + $caisse_caisse;
+//--l'etat de la caisse tous les mois.
+/*
+$ca_mtn = chiffre affaire mtn
+$ca_orange = chiffre affaire orange
+$ca_caisse = chiffre affaire caisse
+$ca_des_caisse = chiffre affaire de la caisse (total)
+*/
+$ca_mtn= @$caisse_shop[0]->ca_Mtn;
+$ca_orange = @$caisse_shop[0]->ca_Orange;
+$ca_caisse = @$caisse_shop[0]->ca_Caisse;
+$ca_des_caisse = $ca_mtn + $ca_orange + $ca_caisse;
+// var_dump($caisse_shop);
+//-----sortie de caisse
+
+$sortie_caisse = select_table_where_2('caisse_sortie_mois', 'mat_shop', $mat_shop, 'mois', $date_sans_jour);
+
+$total_sortie_caisse_mois = 0;
+if (!empty($sortie_caisse)) {
+    for ($i = 1; $i <= 9; $i++) {
+        $col = 's' . $i;
+        $total_sortie_caisse_mois += @$sortie_caisse[0]->$col;
+    }
+}
+
+// type de sortir
+$type_sortie = select_table('type_sorti');
+// var_dump($total_sortie_caisse_mois);

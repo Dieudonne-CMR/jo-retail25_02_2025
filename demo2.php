@@ -1,131 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devis 444Delmas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .invoice-header { border-bottom: 2px solid #333; padding-bottom: 20px; }
+        .company-logo { max-height: 100px; margin-right: 30px; }
+        .product-description { margin-left: 20px; }
+        .total-box { background-color: #f8f9fa; padding: 20px; margin-top: 30px; }
+    </style>
+</head>
+<body class="container mt-4 mb-5">
+    <!-- En-tête avec logo -->
+    <div class="d-flex invoice-header">
+        <!-- Remplacez logo.png par votre fichier logo -->
+        <img src="logo.png" alt="Logo entreprise" class="company-logo">
+        <div>
+            <h2 class="mb-1">MAISON DE LA MOUSSE ET DU IV</h2>
+            <h4>MAKEPE TOITURE VERTE</h4>
+            <p class="mb-0">DOUALA</p>
+            <p>Téléphone: 656 15 66 13 /</p>
+        </div>
+    </div>
 
-<?php
+    <h1 class="text-center my-4">FACTURE À FACTURE</h1>
 
-ob_start(); // Démarre le tampon de sortie
-require_once('tcpdf/tcpdf.php');
+    <!-- Section client et infos facture -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h4>Facture à</h4>
+            <p class="mb-1"><strong>DELMAS MBENDANG</strong></p>
+            <p class="mb-1">LENDI</p>
+            <p class="mb-1">DOUALA</p>
+            <p class="mb-1">679 51 81 21</p>
+            <p>[Adresse e-mail]</p>
+        </div>
+        
+        <div class="col-md-6">
+            <table class="table table-sm float-end">
+                <tr><td >Facture #</td><td>001/05/24</td></tr>
+                <tr><td>Date</td><td>2024-05-22</td></tr>
+                <tr><td>ID client</td><td>3</td></tr>
+                <tr><td>Validité</td><td>Net 30 jours</td></tr>
+            </table>
+        </div>
+    </div>
 
-// Créer une nouvelle instance de TCPDF
-$pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+    <!-- Adresse d'expédition -->
+    <div class="mb-4">
+        <h5>Expédier à :</h5>
+        <p>[Nom] [Nom de l'entreprise]<br>
+        [Adresse municipale]<br>
+        [Ville, ST ZIP]<br>
+        [Téléphone]</p>
+    </div>
 
-// Informations sur le document
-$pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Nom de l\'auteur');
-$pdf->SetTitle('Titre du document');
-$pdf->SetSubject('Sujet du document');
-$pdf->SetKeywords('Mots-clés, PDF, TCPDF');
+    <!-- Tableau des articles -->
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Description</th>
+                <th>Qté</th>
+                <th>Prix unitaire</th>
+                <th>Quantité</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Article 1 -->
+            <tr>
+                <td>
+                    <strong>Matelas à ressort 2 et demi places:</strong>
+                    <ul class="product-description">
+                        <li>Gamme : Eden</li>
+                        <li>Description : matelas à ressorts ensachés</li>
+                        <li>Épaisseur 25cm</li>
+                        <li>Dimension : 2,5 places (25x160x190)</li>
+                        <li>Utilisation : matelas ferme pour prévention/traitement des maladies lombaires</li>
+                    </ul>
+                </td>
+                <td>1</td>
+                <td>142 000</td>
+                <td>142 000</td>
+            </tr>
 
-// En-têtes et pieds de page
-$pdf->setHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
-$pdf->setFooterData(array(0,64,0), array(0,64,128));
+            <!-- Article 2 -->
+            <tr>
+                <td>
+                    <strong>Matelas à ressort 3 places :</strong>
+                    <ul class="product-description">
+                        <li>Gamme : Eden</li>
+                        <li>Description : matelas à ressorts ensachés</li>
+                        <li>Épaisseur 25cm</li>
+                        <li>Dimension : 3 places (25x180x190)</li>
+                        <li>Utilisation : matelas ferme pour prévention/traitement des maladies lombaires</li>
+                    </ul>
+                </td>
+                <td>1</td>
+                <td>162 000</td>
+                <td>162 000</td>
+            </tr>
+        </tbody>
+    </table>
 
-// Polices pour les en-têtes et pieds de page
-$pdf->setHeaderFont(Array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
-$pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
+    <!-- Total et conditions -->
+    <div class="total-box">
+        <div class="row">
+            <div class="col-md-8">
+                <p class="mb-1">Sous-total: 718 000 FCFA</p>
+                <p class="mb-1">TVA (19,25%): 0 FCFA</p>
+                <h4>Total: 718 000 FCFA</h4>
+            </div>
+        </div>
+    </div>
 
-// Polices par défaut
-$pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+    <div class="mt-4">
+        <h3>Devis arrêté à la présente somme de : SEPT CENT DIX-HUIT MILLE F CFA</h3>
+        <p>Délai de validité de l'offre : 30 jours</p>
+        <p>Livraison inclus</p>
+        <p>Conditions de paiement : 70% à la commande et 30% à la livraison</p>
+    </div>
 
-// Marges
-$pdf->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
-$pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
-$pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
+    <!-- Signature -->
+    <div class="text-end mt-5">
+        <p class="mb-0">Le Gérant</p>
+        <div style="width: 250px; border-top: 1px solid #000; margin-top: 60px;"></div>
+    </div>
 
-// Sauts de page automatiques
-$pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
-
-// Image d'arrière-plan
-$pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
-
-// Polices
-$pdf->SetFont('helvetica', '', 12);
-
-// Ajouter une page
-$pdf->AddPage();
-
-// Informations de l'entreprise
-$entreprise = "Nom de l'entreprise";
-$logo = "chemin/vers/logo.png";
-$adresse_entreprise = "Adresse de l'entreprise";
-$telephone_entreprise = "Téléphone de l'entreprise";
-$email_entreprise = "Email de l'entreprise";
-
-// Informations du client
-$client = "Nom du client";
-$adresse_client = "Adresse du client";
-$telephone_client = "Téléphone du client";
-$email_client = "Email du client";
-
-// Produits
-$produits = [
-    ["image" => "assets/images/users/avatar-7.jpg", "nom" => "Produit 1", "quantite" => 2, "prix" => 5000],
-    ["image" => "assets/images/users/avatar-7.jpg", "nom" => "Produit 2", "quantite" => 1, "prix" => 10000],
-    // Ajoutez d'autres produits ici
-];
-
-// Calcul des montants
-$total = 0;
-foreach ($produits as $produit) {
-    $total += $produit["quantite"] * $produit["prix"];
-}
-$remise = 0; // Ajoutez la logique de calcul de la remise ici
-$montant_recu = 15000; // Montant reçu du client
-$reste_a_payer = $total - $remise - $montant_recu;
-
-// Contenu du PDF
-$html = '
-<h1>Facture</h1>
-<h2>Informations de l\'entreprise</h2>
-<p><strong>' . $entreprise . '</strong><br>
-' . $adresse_entreprise . '<br>
-Téléphone : ' . $telephone_entreprise . '<br>
-Email : ' . $email_entreprise . '</p>
-<h2>Informations du client</h2>
-<p><strong>' . $client . '</strong><br>
-' . $adresse_client . '<br>
-Téléphone : ' . $telephone_client . '<br>
-Email : ' . $email_client . '</p>
-<h2>Détails des produits</h2>
-<table border="1" cellpadding="4">
-    <thead>
-        <tr>
-            <th>Image</th>
-            <th>Nom du produit</th>
-            <th>Quantité</th>
-            <th>Prix unitaire</th>
-            <th>Total</th>
-        </tr>
-    </thead>
-    <tbody>';
-
-foreach ($produits as $produit) {
-    $html .= '<tr>
-        <td><img src="' . $produit["image"] . '" width="50"></td>
-        <td>' . $produit["nom"] . '</td>
-        <td>' . $produit["quantite"] . '</td>
-        <td>' . $produit["prix"] . ' Fcfa</td>
-        <td>' . $produit["quantite"] * $produit["prix"] . ' Fcfa</td>
-    </tr>';
-}
-
-$html .= '</tbody>
-</table>
-<h2>Montants</h2>
-<p>Montant total : ' . $total . ' Fcfa</p>
-<p>Montant remise : ' . $remise . ' Fcfa</p>
-<p>Montant reçu : ' . $montant_recu . ' Fcfa</p>
-<p>Reste à payer : ' . $reste_a_payer . ' Fcfa</p>';
-
-// Écrire le contenu HTML dans le PDF
-$pdf->writeHTML($html, true, false, true, false, '');
-
-// Spécifiez le chemin du fichier pour stocker le PDF
-$chemin_fichier = __DIR__ . '/documents/kacture.pdf';
-
-// Sortie du PDF dans un fichier
-$pdf->Output($chemin_fichier, 'I');
-$pdf->Output($chemin_fichier, 'F');
-
-// Sortie du PDF
-// $pdf->Output('facture.pdf', 'I');
-// ob_end_clean(); // Vide le tampon de sortie et désactive le tampon de sortie
-?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

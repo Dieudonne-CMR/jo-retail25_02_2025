@@ -31,7 +31,7 @@
             <div class="navbar-brand-box">
             <a href="home" class="logo logo-dark">
                 <span class="logo-sm">
-                    <img src="assets/images/logo-sm.png" alt="" height="60">
+                    <img src="assets/images/logo-dark.png" style="border-radius: 2rem;" alt="" height="60">
                 </span>
                 <span class="logo-lg">
                     <img src="assets/images/logo-dark.png" alt="" height="60">
@@ -40,7 +40,7 @@
 
             <a href="home" class="logo logo-light">
                 <span class="logo-sm">
-                    <img src="assets/images/logo-sm.png" alt="" height="60">
+                    <img src="assets/images/logo-dark.png" style="border-radius: 2rem;" alt="" height="60">
                 </span>
                 <span class="logo-lg">
                     <img src="assets/images/logo-light.png" alt="" height="60">
@@ -150,7 +150,7 @@
             </div>
 
 
-            <div class="dropdown d-inline-block">
+            <?php /*<div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item noti-icon waves-effect" id="page-header-notifications-dropdown"
                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="mdi mdi-bell-outline bx-tada"></i>
@@ -237,7 +237,7 @@
                         </a>
                     </div>
                 </div>
-            </div>
+            </div> */?>
 
             <div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"

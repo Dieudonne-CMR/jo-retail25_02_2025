@@ -1,9 +1,9 @@
 <?php
 
 ob_start(); // Démarre le tampon de sortie
-if(empty($_SESSION['client'][$mat_shop])):
-    header("location: liste-devis");
-endif;
+// if(empty($_SESSION['client'][$mat_shop])):
+//     header("location: liste-devis");
+// endif;
 
 require_once('tcpdf/tcpdf.php');
 
@@ -126,7 +126,7 @@ foreach ($produits as $produit) {
     $quantite_commande = $produit['quantite'];
     $totalProduit = $produit['prix'] * $produit['quantite']; //---- prix total de produits
     $totalPanier += $totalProduit; //---- Prix total du panier
-    $montant_remise = $totalPanier - ($totalPanier * intval($_SESSION['client'][$mat_shop]['remise']))/100;
+    $montant_remise = $totalPanier - intval($_SESSION['client'][$mat_shop]['remise']);
 
 
     $html .= '<tr>
@@ -137,33 +137,46 @@ foreach ($produits as $produit) {
         <td>' . $produit['prix'] * $produit['quantite'] . ' Fcfa</td>
     </tr>';
     }
+    $html .= '</tbody>
+    </table> <br><br>';
+
     $reste_apayr=!empty($montant_remise) ? $montant_remise - $montant_recu : $totalPanier - $montant_recu;
-    $html .= '<tr>
-            <td> Montant total </td>
-            <td> </td>
-            <td> </td>
-            <td> </td>
-            <td> '. number_format( $totalPanier , 0, ',', ' ').' Fcfa</td>
+
+    
+    $html .= ' 
+    <tbody style=" margin-top: 10px;">
+        <table  border="0" cellpadding="4">
+        
+         <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4"> Total Facture <b> </b> </th>
+            <th> '. number_format( $totalPanier , 0, ',', ' ').' Fcfa</th>
         </tr>
-        <tr>
-            <td> Remise </td>
-            <td> </td>
-            <td> </td>
-            <td> </td>
-            <td> '. intval($_SESSION['client'][$mat_shop]['remise']). ' %</td>
+        <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4"> Remise : </th>
+            
+            <th> '. intval($_SESSION['client'][$mat_shop]['remise']).' Fcfa </th>
         </tr>
-        <tr>
-            <td> Montant à payer</td>
-            <td> </td>
-            <td> </td>
-            <td> </td>
-            <td> '. number_format(intval($montant_remise) , 0, ',', ' ') . ' Fcfa</td>
+        <tr style="background-color: #f0f0f0; text-align: right; border: none;">
+            <th colspan="4" > Net à payer : </th>
+          
+            <th> '. number_format(intval($montant_remise) , 0, ',', ' ') . '  Fcfa</th>
         </tr>
 
             ';
 
     $html .= '</tbody>
-    </table>';
+    </table> ';
+
+    $html .=' 
+        <div class="">
+        <hr>
+            <p class="fw-bold">Devis Réalisé par: <strong> '. $nom_membre.' </strong></p>
+            <p>Délai de validité de l'.'offre : 30 jours </p>
+            <p>Conditions de paiement : 70% à la commande et 30% à la livraison</p>
+            
+
+        </div>
+    ';
 
 // Écrire le contenu HTML dans le PDF
 $pdf->writeHTML($html, true, false, true, false, '');
@@ -181,11 +194,13 @@ $pdf->Output($chemin_fichier, 'I');
 //--mise ajouter la facture de la commande
 update_table_where_2('commandes', 'devis_pdf', $devis_pdf, 'Mat_Com', $mat_commande,'Mat_shop',$mat_shop);
 
-if(isset($_SESSION['client'][$mat_shop])):
-    unset($_SESSION['client'][$mat_shop]);
-    unset($_SESSION['panier'][$mat_shop]);
-    unset($_SESSION[$mat_shop]['mat_com']);
-endif;
+// if(isset($_SESSION['client'][$mat_shop])):
+//     unset($_SESSION['client'][$mat_shop]);
+//     unset($_SESSION['panier'][$mat_shop]);
+//     unset($_SESSION[$mat_shop]['mat_com']);
+// endif;
+
+
 // Sortie du PDF
 // $pdf->Output('facture.pdf', 'I');
 // ob_end_clean(); // Vide le tampon de sortie et désactive le tampon de sortie

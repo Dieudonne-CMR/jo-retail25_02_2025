@@ -7,15 +7,15 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
 ?>
 
 <?php 
-    function rest_payer($prixDevis,$remise,$montantRecu){
-        $val= renise_prix( (intval($prixDevis) - (intval($prixDevis) * intval($remise) ) /100 ) - intval($montantRecu));
-        if($val<0):
-            $val=0;
-        else:
-            $val= $val;
-        endif;
-        return $val;
-    }
+    // function rest_payer($prixDevis,$remise,$montantRecu){
+    //     $val= renise_prix( intval($prixDevis) - intval($remise) - intval($montantRecu));
+    //     if($val<0):
+    //         $val=0;
+    //     else:
+    //         $val= $val;
+    //     endif;
+    //     return $val;
+    // }
 ?>
 <!doctype html>
 <html lang="en">
@@ -152,8 +152,7 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                             <th>Voir voir facture</th>
                                                             <th>Montant du devis</th>                                                           
                                                             <th>Montant payer</th>                                                           
-                                                            <th>Reste à payer</th> 
-                                                            <th>Status</th>                                                          
+                                                            <th>Reste à payer</th>                                             
                                                             <th>Payer</th>
                                                             <?php /*<th style="width: 120px;">Action</th> */?>
                                                         </tr>
@@ -195,12 +194,9 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                     <?= rest_payer($value-> Prix, $value-> remise, $value->Montant_recu)  ?> 
                                                                 </td>
                                                                 
-                                                                <td>
-                                                                    <div class="badge badge-soft-success font-size-12"> <?php echo $info_status -> nom_type ; ?></div>
-                                                                </td>
                                                             
-                                                                <td>
-
+                                                                <td> <?php $rest_payer=reste_a_payer($value-> Prix, $value-> remise, $value->Montant_recu) ?>
+                                                                    <?php if($rest_payer >0): ?>
                                                                     <!-- Extra Large modal -->
                                                                     <button type="button" class="btn btn-primary btn-sm waves-effect waves-light" data-bs-toggle="modal" data-bs-target=".<?= $value-> Mat_Com?>">Complet le paiement</button>
 
@@ -303,11 +299,11 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                         <tr class="bg-light text-end">
                                                                                                         
                                                                                                             <th scope="row" colspan="4">
-                                                                                                                Montant de la facture avec remise de :  <?= $value-> remise ?> %
+                                                                                                                Montant de la facture avec remise de :  <?= $value-> remise ?> 
                                                                                                             </th>
                                                                                                             <!-- affiche la sommes la somme total du panier  -->
                                                                                                             <td id="total-panier">
-                                                                                                                <?=  $montant_total - ($montant_total * $value-> remise)/100 ?>  Fcfa
+                                                                                                                <?=  $montant_total -  $value-> remise ?>  Fcfa
                                                                                                             </td>
                                                                                                         </tr><!-- end tr --> 
                                                                                                      
@@ -318,7 +314,7 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                             </th>
                                                                                                             <!-- affiche la sommes la somme total du panier  -->
                                                                                                             <td id="total-panier">
-                                                                                                                <?= ($value-> Prix -($value-> Prix *  $value-> remise) /100) - $value->Montant_recu ?>
+                                                                                                                <?= $value-> Prix - ($value-> remise + $value->Montant_recu) ?>
                                                                                                                 Fcfa
                                                                                                             </td>
                                                                                                         </tr><!-- end tr --> 
@@ -333,10 +329,11 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                     <div class="col-lg-4">
                                                                                                         <div class="mb-4">
                                                                                                             <label class="form-label">Moyen de paiement </label>
-                                                                                                            <select class="form-select" name='Moyen_paiement'   required>
-                                                                                                                <option value="Caise">à la caise</option>                                                           
-                                                                                                                <option value="Mtn_mobile_money">Mtn mobile_money</option>                              
-                                                                                                                <option value="Orane_money">Orange money</option>                              
+                                                                                                           <select class="form-select" name='Moyen_paiement'   required>
+                                                                                                                <option value="">-- Choisir moyen de paiement -- </option>                                                           
+                                                                                                                <?php foreach($mayen_paiements as $mayen_paiement): ?>
+                                                                                                                    <option value=" <?= $mayen_paiement->mat_type ?>"><?= $mayen_paiement->nom_type ?></option>                              
+                                                                                                                <?php endforeach ?>                             
                                                                                                             </select>
                                                                                                         </div>
                                                                                                     </div>
@@ -360,8 +357,8 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                     <!-- end col -->
                                                                                                     <div class="col-lg-4" id="div_pays">
                                                                                                         <div class="mb-3">
-                                                                                                            <label class="form-label" for="price">Montant Versé</label>
-                                                                                                            <input id="price" name='montant_recu' type="number" value="<?=($value-> Prix -($value-> Prix *  $value-> remise) /100) - $value->Montant_recu  ?>" class="form-control" placeholder="Entrer le montant">
+                                                                                                            <label class="form-label" for="nombre">Montant à Verser</label>
+                                                                                                            <input id="nombre_<?= $value-> Mat_Com?>" name='montant_recu' type="number" value="<?=$value-> Prix - ($value-> remise + $value->Montant_recu)  ?>" class="form-control" placeholder="Entrer le montant">
                                                                                                         </div>
                                                                                                     </div>
                                                                                                     <!-- end col -->
@@ -377,10 +374,36 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                     <input type="hidden" name='quantites[]' value='<?= $info_commandes['quantite'] //---- je recupere les quantites des produits commander ?>'>
                                                                                                 <?php endforeach?>
                                                                                                 <div class="col-lg-12">
-                                                                                                    <input type="submit" name="payer"  class="btn btn-success" value="Payer la facture">
+                                                                                                    <input type="submit" id="monBouton_<?= $value-> Mat_Com?>"  name="payer"  class="btn btn-success" value="Payer la facture">
                                                                                                 </div>
   
                                                                                             </form>
+
+                                                                                             <!-- script js permet de verifier que le montant entrer n'est pas supperieur au mantant de la commande -->
+                                                                                            
+                                                                                            <!-- script js permet de verifier que le montant entrer n'est pas supperieur au mantant de la commande -->
+                                                                                            <script>
+                                                                                                    document.addEventListener("DOMContentLoaded", function() {
+                                                                                                    const limite = <?= $montant_total - ($montant_total * $value-> remise)/100  ?>; // Limite maximale
+                                                                                                    const inputNombre = document.getElementById("nombre_<?= $value-> Mat_Com?>");
+                                                                                                    const message = document.getElementById("message");
+                                                                                                    const bouton = document.getElementById("monBouton_<?= $value-> Mat_Com?>");
+
+                                                                                                    inputNombre.addEventListener("input", function() {
+                                                                                                        const valeur = parseInt(inputNombre.value, 10);
+
+                                                                                                        if (valeur > limite) {
+                                                                                                            message.textContent = "Le Montant ne doit pas dépasser " + limite + ". Fcfa";
+                                                                                                            inputNombre.style.border = "2px solid red"; // Encadrer en rouge
+                                                                                                            bouton.style.display = "none"; // Cache le bouton
+                                                                                                        } else {
+                                                                                                            message.textContent = ""; // Effacer le message d'erreur
+                                                                                                            inputNombre.style.border = "2px solid green"; // Encadrer en vert
+                                                                                                            bouton.style.display = "block"; // Cache le bouton
+                                                                                                        }
+                                                                                                    });
+                                                                                                });
+                                                                                            </script>
                                                                                             
                                                                                         </div>
                                                                                     </div><!-- end cardbody -->
@@ -388,12 +411,9 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                             </div><!-- /.modal-content -->
                                                                         </div><!-- /.modal-dialog -->
                                                                     </div><!-- /.modal -->
-
-
-                                                           
-
-
-                                                                 
+                                                                 <?php else: ?>
+                                                                    <span class="text-success"> Paiement effectué</span>
+                                                                    <?php endif ?>
                                                                 </td>
 
                                                                <?php /* <td id="tooltip-container1">
@@ -506,6 +526,28 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                 $("#div_pays").show();
                 });
             
+        </script>
+
+          <script>
+            // message d'alerte
+            /* lorque le paiement est effectué, envoi un message de succes, 
+                - recuper le matricule de la commande dans la session $_SESSION['ok']['mat_commande']
+                - puis le supprimer une fois le message afficher
+                - 
+
+            */
+            
+            <?php if ( @$_SESSION['ok']['mat_commande']): ?>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Succès',
+                    text: 'Paiement effectué avec succès !',
+                }).then(() => {
+                    
+                    window.open('pages-facture/<?= $_SESSION['ok']['mat_commande'] ?>', '_blank');
+                });
+            
+            <?php endif; unset($_SESSION['ok']['mat_commande']); ?>
         </script>
         
           <!-- Datatable init js -->

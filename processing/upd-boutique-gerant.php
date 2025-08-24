@@ -15,12 +15,21 @@ if (isset($_POST['valider'])):
 endif;
 
 if (isset($_POST['role_sub'])):
+    $ismagasiner=$iscaissier=$iscommercial='';
+    
+    $ismagasiner= test_input(@$_POST['ismagasiner']);
+    $iscaissier= test_input(@$_POST['iscaissier']);
+    $iscommercial = test_input(@$_POST['iscommercial']);
+
     $role = test_input($_POST['role']);
     $Matricule = test_input($_POST['Matricule']);
-    $DB->query("UPDATE membre SET Role = :Role   WHERE Matricule = :Matricule",
+    $DB->query("UPDATE membre SET Role = :Role, iscommercial = :iscommercial, iscaisser = :iscaisser, ismagasinier = :ismagasinier  WHERE Matricule = :Matricule",
         [
             ':Role' => $role,
             ':Matricule' => $Matricule,
+            'iscommercial' => $iscommercial,
+            'iscaisser' => $iscaissier,
+            'ismagasinier' => $ismagasiner
         ]
     );
    

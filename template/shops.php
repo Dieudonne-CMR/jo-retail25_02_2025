@@ -106,7 +106,10 @@
                                                             <td><?php echo $value -> Localisation ; ?></td>
                                                             <td><?php echo $value -> Telephone ; ?></td>
                                                             <td style="text-align: center; vertical-align: middle;">
-                                                                <button class="btn btn-primary">Voir</button>
+                                                                <button class="btn btn-primary">
+                                                                    <!-- Voir -->
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
                                                             </td>
                                                         </tr>
                                                     <?php endforeach; ?>

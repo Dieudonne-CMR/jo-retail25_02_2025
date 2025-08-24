@@ -358,11 +358,12 @@
 
                                                                     <div class="col-sm-4 mb-3">
                                                                         <div class="fallback">
-                                                                            <!-- <input type="number" id="coef_vente" name="coef_vente" step="0.01" onchange="calculerPrixVente()" required class="form-control" /> -->
                                                                             
-                                                                        <label class="form-label" for="productdesc">Coef. de vente</label>
-                                                                         <!-- 26/02/2025 -------------------------------------------- -->
-                                                                         <select id="coef_vente" name="coef_vente" onchange="calculerPrixVente()" class="form-control">
+                                                                            <label class="form-label" for="productdesc">Coef. de vente</label>
+                                                                            <!-- 26/02/2025 -------------------------------------------- -->
+                                                                            <input type="number" id="coef_vente" name="coef_vente" step="0.01" onchange="calculerPrixVente()" required class="form-control" />
+                                                                          
+                                                                         <!-- <select id="coef_vente" name="coef_vente" onchange="calculerPrixVente()" class="form-control">
                                                                             <option value="0">1</option>
                                                                             <option value="10">1.1</option>
                                                                             <option value="15">1.15</option>
@@ -375,7 +376,7 @@
                                                                             <option value="50">1.5</option>
                                                                             <option value="55">1.55</option>
                                                                             <option value="60">1.6</option>
-                                                                        </select>
+                                                                        </select> -->
                                                                         <!-- <button onclick="getAllValues()">Obtenir toutes les valeurs</button> -->
                                                                         <!-- fin  -->
                                                                         </div>
@@ -528,12 +529,14 @@
                     const prixAchat = parseFloat(document.getElementById('prix_achat').value) || 0;
                     const coef = parseFloat(document.getElementById('coef_vente').value) || 0;
 
-                    // Calculer le prix total
-                    const prixVente = prixAchat + prixAchat * (coef / 100);
+                    // // Calculer le prix total
+                    // const prixVente = prixAchat + prixAchat * (coef / 100);  
+                    // // Afficher le résultat dans le champ Prix Total Math.round(nombre * 100) / 100;
+                    // document.getElementById('prix_vente').value = Math.round((prixVente.toFixed(2)) * 100) / 100;;
+                    
+                    // 14/04/2025
+                    document.getElementById('prix_vente').value = prixAchat * coef ;
 
-                    // Afficher le résultat dans le champ Prix Total Math.round(nombre * 100) / 100;
-                    document.getElementById('prix_vente').value = Math.round((prixVente.toFixed(2)) * 100) / 100;;
-                    // document.getElementById('prix_vente').value = prixVente.toFixed(2);
                 }
             </script>
 

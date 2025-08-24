@@ -3,15 +3,17 @@
             //page de la requete d'insertion d'un produit dans produits_boutik
         if(isset($_POST['submit'])) :
 
-            //var_dump($mat_produit1);
             $mat_produit = test_input($_POST['mat_produit']);
             $mat_shop = test_input($_POST['mat_shop']);
             $quantite = test_input($_POST['quantite']);
+            $mat_type = test_input($_POST['mat_type']);
             $mat_produit_boutik = date('d').random_int(0,8000000);
+            // var_dump( $mat_type);
         
 
             $verif_produits = select_table_where_2('produits_boutik', 'Mat_shop', $mat_shop, 'mat_produit', $mat_produit);
             //var_dump($verif_produits);
+            $_SESSION['ok']= 'ok';
 
             if(empty($verif_produits)):
                 $DB->query("INSERT INTO produits_boutik (Mat_shop, mat_produit, quantite, mat_produit_boutik) 
@@ -24,8 +26,8 @@
                 ]
             );
 
-                 header("location:home");
-
+                //  header("location:home");
+                 header("location: add-product/$mat_type");
             else:
                 header("location:add-product/$mat_type");
             endif;

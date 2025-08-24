@@ -2,7 +2,8 @@
 <?php 
 $recup_devis_payer= select_table_where('commandes','Mat_Shop',$mat_shop);
 $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement',0);
-// var_dump($recup_devis);
+
+
 
 ?>
 <!doctype html>
@@ -15,7 +16,7 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
         
         
         <meta charset="utf-8" />
-       <meta>
+       
        <?php $titre='Liste des devis'; include_once('includes/meta.php') ?>
 
     <!-- Bootstrap Css -->
@@ -316,10 +317,15 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                     <div class="col-lg-4">
                                                                                                         <div class="mb-4">
                                                                                                             <label class="form-label">Moyen de paiement </label>
+                                                                                                            <?php // ajouter le 21/08/2025 
+                                                                                                                //-- Moyen de paiement  $mayen_paiements
+                                                                                                                // $mayen_paiements = select_table('moyen_paiement');
+                                                                                                            ?>
                                                                                                             <select class="form-select" name='Moyen_paiement'   required>
-                                                                                                                <option value="Caise">à la caise</option>                                                           
-                                                                                                                <option value="Mtn_mobile_money">Mtn mobile_money</option>                              
-                                                                                                                <option value="Orane_money">Orange money</option>                              
+                                                                                                                <option value="">-- Choisir moyen de paiement -- </option>                                                           
+                                                                                                                <?php foreach($mayen_paiements as $mayen_paiement): ?>
+                                                                                                                    <option value=" <?= $mayen_paiement->mat_type ?>"><?= $mayen_paiement->nom_type ?></option>                              
+                                                                                                                <?php endforeach ?>                             
                                                                                                             </select>
                                                                                                         </div>
                                                                                                     </div>
@@ -330,21 +336,22 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                         <h5 class="font-size-14 mb-4">Type de paiement</h5>
 
                                                                                                         <div class="form-check mb-3">
-                                                                                                            <input type="radio" class="radio-btn" id="radio2" value="<?= $type_paiement[1]-> mat_type ?>" name='mat_type_paiement' required>
+                                                                                                            <input type="radio" class="radio-btn radio2" checked value="<?= $type_paiement[1]-> mat_type ?>" name='mat_type_paiement' required>
                                                                                                             <label for="radio2"><?= $type_paiement[1]-> nom_type ?></label>
                                                                                                         </div>
 
                                                                                                         <div class="form-check mb-3">
-                                                                                                            <input type="radio" class="radio-btn" id="radio1" value="<?= $type_paiement[0]-> mat_type ?>"  name='mat_type_paiement' required>
+                                                                                                            <input type="radio" class="radio-btn radio1" value="<?= $type_paiement[0]-> mat_type ?>"  name='mat_type_paiement' required>
                                                                                                             <label for="radio1"><?= $type_paiement[0]-> nom_type ?></label>
                                                                                                         </div>
                                                                                                             
                                                                                                     </div>
                                                                                                     <!-- end col -->
-                                                                                                    <div class="col-lg-4" id="div_pays">
+                                                                                                    <div class="col-lg-4 div_pays">
                                                                                                         <div class="mb-3">
-                                                                                                            <label class="form-label" for="price">Montant Versé</label>
-                                                                                                            <input id="price" name='montant_recu' type="number" value="<?= $montant_total - ($montant_total * $value-> remise)/100  ?>" class="form-control" placeholder="Entrer le montant">
+                                                                                                            <label class="form-label" for="nombre">Montant Versé</label>
+                                                                                                            <input id="nombre_<?= $value-> Mat_Com?>" name='montant_recu' type="number" value="<?= $montant_total - ($montant_total * $value-> remise)/100  ?>" class="form-control" placeholder="Entrer le montant">
+                                                                                                            <p id="message" style="color: red;"></p> <!-- Zone d'affichage des messages -->
                                                                                                         </div>
                                                                                                     </div>
                                                                                                     <!-- end col -->
@@ -360,10 +367,34 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                                                     <input type="hidden" name='quantites[]' value='<?= $info_commandes['quantite'] //---- je recupere les quantites des produits commander ?>'>
                                                                                                 <?php endforeach?>
                                                                                                 <div class="col-lg-12">
-                                                                                                    <input type="submit" name="payer"  class="btn btn-success" value="Payer la facture">
+                                                                                                    <input type="submit" name="payer" id="monBouton_<?= $value-> Mat_Com?>"  class="btn btn-success" value="Payer la facture">
                                                                                                 </div>
   
                                                                                             </form>
+
+                                                                                            <!-- script js permet de verifier que le montant entrer n'est pas supperieur au mantant de la commande -->
+                                                                                            <script>
+                                                                                                    document.addEventListener("DOMContentLoaded", function() {
+                                                                                                    const limite = <?= $montant_total - ($montant_total * $value-> remise)/100  ?>; // Limite maximale
+                                                                                                    const inputNombre = document.getElementById("nombre_<?= $value-> Mat_Com?>");
+                                                                                                    const message = document.getElementById("message");
+                                                                                                    const bouton = document.getElementById("monBouton_<?= $value-> Mat_Com?>");
+
+                                                                                                    inputNombre.addEventListener("input", function() {
+                                                                                                        const valeur = parseInt(inputNombre.value, 10);
+
+                                                                                                        if (valeur > limite) {
+                                                                                                            message.textContent = "Le Montant ne doit pas dépasser " + limite + ". Fcfa";
+                                                                                                            inputNombre.style.border = "2px solid red"; // Encadrer en rouge
+                                                                                                            bouton.style.display = "none"; // Cache le bouton
+                                                                                                        } else {
+                                                                                                            message.textContent = ""; // Effacer le message d'erreur
+                                                                                                            inputNombre.style.border = "2px solid green"; // Encadrer en vert
+                                                                                                            bouton.style.display = "block"; // Cache le bouton
+                                                                                                        }
+                                                                                                    });
+                                                                                                });
+                                                                                            </script>
                                                                                             
                                                                                         </div>
                                                                                     </div><!-- end cardbody -->
@@ -371,10 +402,6 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
                                                                             </div><!-- /.modal-content -->
                                                                         </div><!-- /.modal-dialog -->
                                                                     </div><!-- /.modal -->
-
-
-                                                           
-
 
                                                                  
                                                                 </td>
@@ -480,15 +507,33 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
 
         
         <script>
-            $("#radio2").click(function(){
-                $("#div_pays").hide();
-                });
-
-                $("#radio1").click(function(){
-                $("#div_pays").show();
+            $(".radio2").click(function(){
+                $(".div_pays").hide();
+            });
+            $(".div_pays").hide();
+            $(".radio1").click(function(){
+                $(".div_pays").show();
                 });
             
         </script>
+<!-- liste  -->
+    <!-- <script>
+        $(document).ready(function() {
+            const limite = 100; // Limite maximale définie
+
+            $("#nombre").on("input", function() {
+                const valeur = parseInt($(this).val(), 10);
+
+                if (valeur > limite) {
+                    $("#message").text("Le nombre ne doit pas dépasser " + limite + ".");
+                    $(this).css("border", "2px solid red"); // Met en évidence le champ
+                } else {
+                    $("#message").text(""); // Efface le message d'erreur
+                    $(this).css("border", "2px solid green"); // Affiche une validation visuelle
+                }
+            });
+        });
+    </script> -->
         
           <!-- Datatable init js -->
   
@@ -496,8 +541,6 @@ $recup_devis= select_table_where_2('commandes','Mat_Shop',$mat_shop,'is_paiement
           <script src="assets/libs/node-waves/waves.min.js"></script> 
           <?php /*
           <script src="assets/libs/jquery/jquery.min.js"></script>
-
-
     
         <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
         <script src="assets/libs/metismenu/metisMenu.min.js"></script>
